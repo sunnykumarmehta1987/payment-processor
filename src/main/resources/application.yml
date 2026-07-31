@@ -98,7 +98,7 @@ management:
   endpoints:
     web:
       exposure:
-        include: health,info
+        include: loggers, health, beans, mappings, info, refresh, httptrace, env, metrics, heapdump, threaddump, configprops, prometheus, metrices, caches
   endpoint:
     health:
       show-details: always

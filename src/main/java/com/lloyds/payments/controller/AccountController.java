@@ -3,6 +3,7 @@ package com.lloyds.payments.controller;
 import com.lloyds.payments.entity.PaymentOutcome;
 import com.lloyds.payments.service.AccountService;
 import com.lloyds.payments.service.ReportService;
+import java.util.Base64;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
@@ -20,7 +21,9 @@ public class AccountController {
     @GetMapping("/{accountId}/history")
     public List<PaymentOutcome> history(
             @PathVariable String accountId) {
-        final String decodedAccountId = URLDecoder.decode(accountId, StandardCharsets.UTF_8);
+        String decodedAccountId =
+            new String(Base64.getUrlDecoder().decode(accountId));
+       // final String decodedAccountId = URLDecoder.decode(accountId, StandardCharsets.UTF_8);
         return service.getAccountHistory(decodedAccountId);
     }
 }
